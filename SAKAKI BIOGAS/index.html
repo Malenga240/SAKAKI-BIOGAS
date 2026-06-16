@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAKAKI BIOGAS - Natural Renewable Energy Centre</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap');
+        .heading { font-family: 'Playfair Display', sans-serif; }
+    </style>
+</head>
+<body class="bg-emerald-50">
+
+    <!-- NAV -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between items-center py-5">
+                <button onclick="history.back()" class="flex items-center gap-1 text-emerald-700 hover:text-emerald-800 text-sm font-medium">
+                    <span class="text-3xl leading-none">←</span>
+                </button>
+
+                <div class="flex justify-center">
+                    <img src="sakaki-logo.jpg" alt="SAKAKI BIOGAS" class="h-16 w-auto">
+                </div>
+
+                <button id="menu-button" class="text-4xl text-emerald-700 hover:text-emerald-800">⋮</button>
+            </div>
+
+            <div id="dropdown-menu" class="hidden absolute right-6 mt-2 bg-white shadow-2xl rounded-3xl py-4 w-56 z-50 border">
+                <a href="index.html" class="block px-6 py-3 hover:bg-emerald-50">Home</a>
+                <a href="about.html" class="block px-6 py-3 hover:bg-emerald-50">About</a>
+                <a href="services.html" class="block px-6 py-3 hover:bg-emerald-50">Services</a>
+                <a href="projects.html" class="block px-6 py-3 hover:bg-emerald-50">Projects</a>
+                <a href="signup.html" class="block px-6 py-3 hover:bg-emerald-50">Sign Up</a>
+                <a href="signin.html" class="block px-6 py-3 hover:bg-emerald-50">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- AUTO SLIDING CAROUSEL -->
+    <section class="relative h-screen overflow-hidden">
+        <div id="carousel" class="flex h-full transition-transform duration-1000 ease-in-out">
+            <img src="construction1.jpg" class="w-full h-full object-cover flex-shrink-0" alt="">
+            <img src="construction2.jpg" class="w-full h-full object-cover flex-shrink-0" alt="">
+            <img src="construction3.jpg" class="w-full h-full object-cover flex-shrink-0" alt="">
+            <img src="construction4.jpg" class="w-full h-full object-cover flex-shrink-0" alt="">
+            <img src="construction5.jpg" class="w-full h-full object-cover flex-shrink-0" alt="">
+        </div>
+
+        <div class="absolute inset-0 bg-gradient-to-b from-black/50 to-emerald-900/70 flex items-center">
+            <div class="max-w-7xl mx-auto px-6 text-center text-white">
+                <h1 class="heading text-6xl md:text-7xl font-bold leading-tight mb-6">Clean Energy.<br>Kenyan Roots.</h1>
+                <p class="text-xl md:text-2xl max-w-2xl mx-auto mb-10">Expert Biogas Systems • Drainage • Sustainable Construction</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="signup.html" class="bg-white text-emerald-900 px-10 py-5 rounded-3xl font-semibold text-lg">Get Started</a>
+                    <a href="projects.html" class="border-2 border-white px-10 py-5 rounded-3xl font-medium">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER WITH PARTNER LOGOS -->
+    <footer class="bg-white border-t mt-20">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="text-center mb-10">
+                <p class="text-emerald-700 font-medium mb-8">Proudly Partnered With</p>
+                
+                <div class="flex flex-wrap justify-center items-center gap-12 md:gap-16 opacity-80 hover:opacity-100 transition">
+                    <img src="german-cooperation.png" alt="German Cooperation" class="h-14">
+                    <img src="africa-bioenergy.png" alt="Africa Bioenergy" class="h-14">
+                    <img src="snv.png" alt="SNV" class="h-12">
+                </div>
+            </div>
+
+            <div class="border-t pt-8 text-center text-emerald-600 text-sm">
+                <p>&copy; 2025 SAKAKI NATURAL RENEWABLE ENERGY CENTRE LTD. All Rights Reserved.</p>
+                <p class="mt-2">P.O. Box 147-60100, Embu, Kenya | Tel: 0723 421 759</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu
+        const menuBtn = document.getElementById('menu-button');
+        const dropdown = document.getElementById('dropdown-menu');
+        menuBtn.addEventListener('click', (e) => { e.stopPropagation(); dropdown.classList.toggle('hidden'); });
+        document.addEventListener('click', () => dropdown.classList.add('hidden'));
+
+        // Carousel
+        let current = 0;
+        const carousel = document.getElementById('carousel');
+        setInterval(() => {
+            current = (current + 1) % 5;
+            carousel.style.transform = `translateX(-${current * 100}%)`;
+        }, 4500);
+    </script>
+</body>
+</html>
